@@ -1,5 +1,5 @@
 # Kubernetes-notes
 This is for test
 
-This is for obsidian test
-one
+[[Kubernetes one ETCD node failed]]
+[[Kubernetes two ETCD node failed]]

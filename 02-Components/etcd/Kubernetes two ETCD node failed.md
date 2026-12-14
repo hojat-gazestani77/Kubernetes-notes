@@ -37,6 +37,3 @@ severity: critical
   - **kubeadm static pods:** [[ETCD running as static pods]]
     1. [[Recover the ETCD cluster]]
     2. Restore normal control-plane operation (verify apiserver/scheduler/controller-manager).
-
-
-

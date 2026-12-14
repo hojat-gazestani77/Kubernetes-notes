@@ -1,27 +1,42 @@
-**Scenario: Three-node ETCD cluster, two nodes fail**
+---
+tags:
+  - kubernetes/etcd
+  - runbook
+type: runbook
+component: etcd
+scenario: 2-of-3 etcd nodes failed
+severity: critical
+---
+# ETCD: 2 of 3 nodes failed
+
+## Context / assumptions
+- 3-member etcd cluster (quorum = 2).
+- Scope: control-plane etcd for Kubernetes.
+
+## Impact
+- ETCD cannot achieve quorum; no new transactions can be committed.
+- API server cannot reliably read/write cluster state ([[Operations that require the API server may fail]]).
+- Controllers can’t reliably reconcile; new pods can’t be scheduled.
+- Existing workloads usually keep running on worker nodes.
+
 
 ![[Screenshot 1405-09-22 at 12.56.49 AM.png]]
+**Caption: 2 of 3 ETCD nodes failed**
 
-Kubernetes workloads do not automatically stop just because ETCD loses quorum.
+## Immediate assessment
+1. [[Check ETCD cluster health]]
+2. Identify which 2 members failed and whether they are recoverable.
+3. 
+## Recovery decision
+### A. Temporary failure
+- Follow [[Temporary failure]] (restore node/network/disk/process, rejoin member).
 
-1. ETCD cannot achieve quorum.
-2. The remaining ETCD member cannot commit new transactions.
-3. Kubernetes API server cannot reliably read or write cluster state.
-4. [[Operations that require the API server may fail]].
-5. Controllers cannot reliably reconcile the desired state.
-6. New pods cannot be scheduled.
-7. Existing workloads generally continue running on worker nodes.
+### B. Permanent failure
+- Follow [[Permanent failure]].
+  - **External etcd (systemd on dedicated VMs):** [[running as systemd services on dedicated VMs]] (link to the actual procedure note).
+  - **kubeadm static pods:** [[ETCD running as static pods]]
+    1. [[Recover the ETCD cluster]]
+    2. Restore normal control-plane operation (verify apiserver/scheduler/controller-manager).
 
-## Cluster recovery
-
-**Step 1: Assess the situation - [[Check ETCD cluster health]]**
-
-
-**Step 2: Determine whether failed nodes can recover**
-
-**Situation A:[[ Temporary failure]]**
-
-**Situation B: [[Permanent failure]]**
-	**[[Restore from an ETCD snapshot]]**
 
 

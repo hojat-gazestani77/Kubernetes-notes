@@ -21,19 +21,28 @@ severity: critical
 
 
 ![[Screenshot 1405-09-22 at 12.56.49 AM.png]]
-**Caption: 2 of 3 ETCD nodes failed**
+*Caption: 2 of 3 ETCD nodes failed (quorum lost).*
 
 ## Immediate assessment
 1. [[Check ETCD cluster health]]
 2. Identify which 2 members failed and whether they are recoverable.
-3. 
+
 ## Recovery decision
 ### A. Temporary failure
 - Follow [[Temporary failure]] (restore node/network/disk/process, rejoin member).
 
 ### B. Permanent failure
 - Follow [[Permanent failure]].
-  - **External etcd (systemd on dedicated VMs):** [[running as systemd services on dedicated VMs]] (link to the actual procedure note).
+  - **External etcd (systemd on dedicated VMs):** [[ETCD running as systemd services on dedicated VMs]].
   - **kubeadm static pods:** [[ETCD running as static pods]]
     1. [[Recover the ETCD cluster]]
     2. Restore normal control-plane operation (verify apiserver/scheduler/controller-manager).
+
+## Verification
+- `etcdctl endpoint health` / `etcdctl member list -w table` show healthy quorum.
+- `kubectl get --raw='/readyz?verbose'` is OK.
+- New pod can be scheduled; controllers reconcile.
+
+## Related
+- [[Kubernetes one ETCD node failed]]
+- [[Check ETCD cluster health]]

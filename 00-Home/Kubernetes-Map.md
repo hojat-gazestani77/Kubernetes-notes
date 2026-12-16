@@ -9,6 +9,7 @@ type: moc
 ## Concepts
 - [[Worker node partitioned from control plane]]
 
+
 ## Components
 
 ### etcd
@@ -22,8 +23,15 @@ type: moc
   - [[Remove the failed member]]
   - [[Prepare the replacement node]]
 
+### Networking
+- [[Kubernetes Networking]]
+- [[Services]]
+- Service types: [[ClusterIP]], [[NodePort]], [[LoadBalancer]], [[ExternalName]]
+- [[How Pod networking is configured]]
+- [[kube-proxy]]
+- Troubleshooting: [[Troubleshoot Service ClusterIP]]
+
 ## Areas to add
-- Networking
 - Workloads
 - Storage
 - Operations / troubleshooting

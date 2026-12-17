@@ -25,11 +25,16 @@ type: moc
 
 ### Networking
 - [[Kubernetes Networking]]
-- [[Services]]
-- Service types: [[ClusterIP]], [[NodePort]], [[LoadBalancer]], [[ExternalName]]
-- [[How Pod networking is configured]]
-- [[kube-proxy]]
-- Troubleshooting: [[Troubleshoot Service ClusterIP]]
+- Runbooks:
+  - [[Services]]
+  - [[kube-proxy]]
+  - [[CoreDNS and Service Discovery]]
+- Key procedures:
+  - Service types: [[ClusterIP]], [[NodePort]], [[LoadBalancer]], [[ExternalName]]
+  - [[How Pod networking is configured]]
+- Troubleshooting:
+  - [[Troubleshoot Service ClusterIP]]
+  - [[Troubleshoot CoreDNS]]
 
 ## Areas to add
 - Workloads

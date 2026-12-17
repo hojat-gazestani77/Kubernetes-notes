@@ -24,6 +24,7 @@ Control-plane key-value store for Kubernetes cluster state.
 - [[Remove the failed member]]
 - [[Prepare the replacement node]]
 - [[Recover the ETCD cluster]]
+- [[Restore from an ETCD snapshot]]
 
 ## Deployment modes
 - [[ETCD running as static pods]]

@@ -1,6 +1,26 @@
-If quorum cannot be recovered, restore from a known-good ETCD snapshot.
+---
+tags:
+  - kubernetes/etcd
+  - runbook
+type: runbook
+component: etcd
+scenario: restore etcd from snapshot
+severity: critical
+---
+# Restore from an ETCD snapshot
 
-**Step 1. Take a snapshot from the remaining healthy member.**
+Use this when ETCD quorum cannot be recovered and you must restore cluster state from a known-good snapshot.
+
+> [!warning]
+> Never simply delete ETCD data directories or arbitrarily remove failed members while trying to recover a cluster that has lost quorum. Restore all members from the **same** snapshot with consistent cluster configuration.
+
+## Prerequisites
+
+- A known-good ETCD snapshot (or access to a surviving member to take one).
+- ETCD certificates and endpoints for `etcdctl`/`etcdutl`.
+- The restore plan for member names, peer URLs, data dirs, and a new `--initial-cluster-token`.
+
+## Step 1 — Take a snapshot from a healthy member
 
 ```bash
 ETCDCTL_API=3 etcdctl snapshot save snapshot.db \
@@ -10,7 +30,9 @@ ETCDCTL_API=3 etcdctl snapshot save snapshot.db \
   --key=/etc/kubernetes/pki/etcd/server.key
 ```
 
-Step 2. Restore the snapshot.
+## Step 2 — Restore the snapshot (repeat per member)
+
+Run on each ETCD member, changing the member name, peer URL, advertise URL, and data directory as appropriate.
 
 ```bash
 etcdutl snapshot restore snapshot.db \
@@ -21,23 +43,32 @@ etcdutl snapshot restore snapshot.db \
   --data-dir=/var/lib/etcd
 ```
 
-Repeat on ETCD-2 and ETCD-3, changing the member name, peer URL, and data directory as appropriate.
+Repeat for `etcd-2` and `etcd-3` with their own names/URLs/data dirs. All three members must be restored from the same snapshot.
 
-All three members must be restored from the same snapshot with consistent cluster configuration.
+## Step 3 — Start ETCD members and verify
 
-- Start the restored ETCD cluster.
-- Verify quorum and endpoint health.
+Start all three ETCD members, then verify:
+
+```bash
+etcdctl member list -w table
+etcdctl endpoint health --cluster
+```
+
+## Step 4 — Verify Kubernetes control plane
+
 - Ensure API servers can communicate with ETCD.
 - Verify Kubernetes API functionality.
 - Check nodes, pods, deployments, and critical workloads.
 
-**Important:** Never simply delete ETCD data directories or arbitrarily remove failed members while trying to recover a cluster that has lost quorum.
-
-Step 3. Start all three ETCD members.
-
 ```bash
-etcdctl member list -w table
-
-etcdctl endpoint health --cluster
+kubectl get --raw='/readyz?verbose'
+kubectl get nodes
+kubectl get pods -A
 ```
 
+## Related
+
+- [[Recover the ETCD cluster]]
+- [[Check ETCD cluster health]]
+- [[Kubernetes two ETCD node failed]]
+- [[ETCD]]

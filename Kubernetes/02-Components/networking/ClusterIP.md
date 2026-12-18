@@ -40,15 +40,28 @@ The Service IP remains stable even when the underlying Pods change.
 apiVersion: v1
 kind: Service
 metadata:
+  name: frontend
+spec:
+  selector:
+    app: hello
+    tier: frontend
+  ports:
+  - protocol: "TCP"
+    port: 80
+    targetPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
   name: backend
 spec:
-  type: ClusterIP
   selector:
-    app: backend
+    app: hello
+    tier: backend
   ports:
-    - port: 80
-      targetPort: 8080
-      protocol: TCP
+  - protocol: TCP
+    port: 80
+    targetPort: http
 ```
 
 Explanation:

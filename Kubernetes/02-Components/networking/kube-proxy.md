@@ -56,11 +56,8 @@ Instead of relying on traditional iptables rules, Cilium uses eBPF programs atta
 Advantages include:
 
 - Efficient packet processing.
-    
 - Advanced network visibility.
-    
 - Flexible policy enforcement.
-    
 - Advanced load balancing.
     
 

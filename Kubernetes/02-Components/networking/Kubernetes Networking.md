@@ -114,6 +114,7 @@ flowchart LR
 | CNI / Pod networking | [[How Pod networking is configured]] (Pod IP allocation, routes, overlay) |
 | Services | [[Services]], [[ClusterIP]], [[NodePort]], [[LoadBalancer]], [[ExternalName]] |
 | Service data plane | [[kube-proxy]] (iptables, IPVS, eBPF) |
-| Troubleshooting | [[Troubleshoot Service ClusterIP]] |
-| DNS / traffic management | CoreDNS, Ingress, Gateway API (to add) |
+| DNS | [[CoreDNS and Service Discovery]] |
+| Traffic management | [[Ingress Controller and Gateway API]], [[Gateway API]], [[Ingress hostname routing example]] |
+| Troubleshooting | [[Troubleshoot Service ClusterIP]], [[Troubleshoot CoreDNS]] |
 | Security | NetworkPolicy, eBPF/Cilium (to add) |

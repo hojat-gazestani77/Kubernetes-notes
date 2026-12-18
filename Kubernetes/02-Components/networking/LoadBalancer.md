@@ -23,13 +23,16 @@ In bare-metal environments, solutions such as MetalLB can provide external LoadB
 apiVersion: v1
 kind: Service
 metadata:
-  name: backend
+  name: traefik
 spec:
   type: LoadBalancer
   selector:
-    app: backend
+    app: traefik
   ports:
-    - port: 80
-      targetPort: 8080
+  - name: web
+    nodePort: 32491
+    port: 80
+    protocol: TCP
+    targetPort: web
 ```
 

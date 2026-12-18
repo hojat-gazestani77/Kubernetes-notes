@@ -29,6 +29,7 @@ type: moc
   - [[Services]]
   - [[kube-proxy]]
   - [[CoreDNS and Service Discovery]]
+  - [[Ingress Controller and Gateway API]]
 - Key procedures:
   - Service types: [[ClusterIP]], [[NodePort]], [[LoadBalancer]], [[ExternalName]]
   - [[How Pod networking is configured]]
